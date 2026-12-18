@@ -1,55 +1,37 @@
-![PixelCipher-X](banner.svg)
+<p align="center"><img src="banner.svg" alt="IMAGEENCODEX | PixelVault" width="100%"></p>
 
-# PIXELCIPHER-X · Secrets in Plain Sight
+# IMAGEENCODEX | PixelVault
 
-[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://python.org) ![Pillow](https://img.shields.io/badge/Pillow-Image%20Processing-b8a0ff) ![Mode](https://img.shields.io/badge/Mode-LSB%20Steganography-8056ed)
+> Interactive educational image steganography
 
-> Image steganography using one least-significant bit in each RGB channel, a keyed XOR transformation, explicit binary payload headers, and SHA-256 verification on recovery.
+![Python](https://img.shields.io/badge/Python-3.9%2B-2ea44f?logo=python)
+![Linux](https://img.shields.io/badge/Linux-Kali%20%7C%20Parrot%20%7C%20Ubuntu-111111?logo=linux)
+![License](https://img.shields.io/badge/License-MIT-brightgreen)
 
-## Features
-- Interactive menu-based encode / decode workflow.
-- UTF-8 message insertion into RGB image least significant bits.
-- Capacity checks before writing.
-- `STG1` outer header and `MSG1` internal structure with length fields.
-- SHA-256 message checksum for **integrity/error detection**.
-- Repeating-key XOR cipher for **educational demonstration only**.
-- Detects requested JPEG output and saves PNG to avoid lossy corruption.
+## Linux quick start
 
-## Install
 ```bash
-sudo apt update
-sudo apt install -y python3 python3-venv
+sudo apt install -y git python3 python3-venv
 git clone https://github.com/2002ABHISHEK/pixelcipher-x.git
 cd pixelcipher-x
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+bash install.sh
+bash run.sh
 ```
+The original menu supports encode and decode on local images. The key transformation is repeating-key XOR and is not production-grade encryption. Use non-sensitive educational messages only.
 
-## Run
-```bash
-python3 pixelcipher.py
-```
-At the menu, enter `1` to encode or `2` to decode. Encoding asks for **source image**, **message**, **key**, and **output image**. Decoding asks for **stego image** and the **same key**.
+## Linux terminal interface
 
-### Example interaction
-```text
-1. Encode message into image
-2. Decode message from image
-3. Exit
-Select an option: 1
-Enter source image name: cover.png
-Enter message to hide: Research demo
-Enter secret key: demo-only-key
-Enter output (stego) image name: stego.png
-```
-The file paths are relative to the directory where you launch Python.
+The following are original Linux terminal screenshots supplied by the project author.
 
-## Payload design
-`STG1` (4-byte outer marker) + ciphertext length (4 bytes) + XOR(`MSG1` + plaintext length + SHA-256(plaintext) + UTF-8 plaintext). Each embedded bit occupies the least significant bit of one RGB channel.
+**ImageEncodeX menu**
 
-## Important security caveat
-**Do not use this tool to secure confidential information.** Repeating-key XOR is trivially vulnerable to cryptanalysis, and SHA-256 here is **unkeyed**, so it does not provide cryptographic authentication. This is an educational steganography tool, not modern authenticated encryption. For a secure successor, use a vetted AEAD construction (e.g. AES-GCM) with proper key derivation, salts and nonces.
+![ImageEncodeX menu](imageencodex-terminal.webp)
 
-## Front interface
-Open `index.html` for the browser-based terminal visualization. The functional program is the Python CLI.
+
+## Frontend preview
+
+Open `index.html` from the cloned directory. The HTML/CSS terminal preview is a static demonstration, not a live browser scanner.
+
+## License and responsible use
+
+MIT — see [LICENSE](LICENSE) for license text. Third-party code is subject to its original terms. Use security tools only in authorized lab environments or within a documented testing scope.
